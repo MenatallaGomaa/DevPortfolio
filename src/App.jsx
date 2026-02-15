@@ -53,8 +53,24 @@ function App() {
   }, [])
 
   const scrollTo = (id) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    const el = document.getElementById(id)
+    if (!el) {
+      setNavOpen(false)
+      return
+    }
     setNavOpen(false)
+    const duration = 1200 // ms – slower, calmer scroll
+    const start = window.scrollY
+    const end = el.getBoundingClientRect().top + start
+    const startTime = performance.now()
+    const easeInOutCubic = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2
+    const step = (now) => {
+      const elapsed = now - startTime
+      const progress = Math.min(elapsed / duration, 1)
+      window.scrollTo(0, start + (end - start) * easeInOutCubic(progress))
+      if (progress < 1) requestAnimationFrame(step)
+    }
+    requestAnimationFrame(step)
   }
 
   const handleNavClick = (e) => {
@@ -136,7 +152,11 @@ function App() {
           </div>
           <div className="hero-ctas">
             <button type="button" className="btn btn-primary" onClick={() => scrollTo('skills')}>View My Stack</button>
-            <a href={profile.cvUrl || `#contact`} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">Download CV</a>
+            {profile.cvUrl ? (
+              <a href={profile.cvUrl} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">Download CV</a>
+            ) : (
+              <a href={`mailto:${profile.email}?subject=Portfolio%20contact`} className="btn btn-secondary">Email me</a>
+            )}
           </div>
           </div>
         </div>
