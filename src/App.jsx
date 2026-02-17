@@ -59,7 +59,7 @@ function App() {
       return
     }
     setNavOpen(false)
-    const duration = 1200 // ms – slower, calmer scroll
+    const duration = 5000 // ms – very slow, relaxed scroll
     const start = window.scrollY
     const end = el.getBoundingClientRect().top + start
     const startTime = performance.now()
