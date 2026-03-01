@@ -151,12 +151,8 @@ function App() {
             </p>
           </div>
           <div className="hero-ctas">
-            <button type="button" className="btn btn-primary" onClick={() => scrollTo('skills')}>View My Stack</button>
-            {profile.cvUrl ? (
-              <a href={profile.cvUrl} className="btn btn-secondary" target="_blank" rel="noopener noreferrer">Download CV</a>
-            ) : (
-              <a href={`mailto:${profile.email}?subject=Portfolio%20contact`} className="btn btn-secondary">Email me</a>
-            )}
+            <a href={profile.cvUrl} className="btn btn-primary" download>Download CV</a>
+            <a href={`mailto:${profile.email}?subject=Portfolio%20contact`} className="btn btn-secondary">Email me</a>
           </div>
           </div>
         </div>

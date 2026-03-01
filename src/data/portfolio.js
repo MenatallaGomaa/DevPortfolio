@@ -8,7 +8,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/menatalla-gomaa-0703mg/',
   github: 'https://github.com/MenatallaGomaa',
   image: '/Linkedin Pic.jpeg',
-  cvUrl: null, // optional: add URL to your CV PDF, e.g. '/cv.pdf'
+  cvUrl: '/Menatalla Gomaa.pdf',
 }
 
 export const about = {
