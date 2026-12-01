@@ -122,7 +122,7 @@ export const certifications = [
 
 export const skills = [
   { group: 'Frontend', items: ['JavaScript', 'TypeScript', 'React', 'SvelteKit', 'Vue.js', 'HTML5', 'CSS3', 'Tailwind CSS'] },
-  { group: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'MongoDB', 'Mongoose', 'Socket.io', 'JWT Auth'] },
+  { group: 'Backend', items: ['Node.js', 'Express', 'REST APIs', 'PostgreSQL', 'MongoDB', 'Mongoose', 'Socket.io', 'JWT Auth', 'AWS'] },
   { group: 'Testing & Tools', items: ['Jest', 'Playwright', 'Postman', 'Git', 'GitLab CI/CD', 'Figma', 'Jira'] },
   { group: 'Practices', items: ['Accessibility', 'Performance', 'Responsive Design', 'UX Design', 'A/B Testing', 'Code Review', 'Agile'] },
 ]
