@@ -111,15 +111,10 @@ export const projects = [
 ]
 
 export const certifications = [
-  { title: 'BudnBed Experience Certificate', file: 'budnbed-experience.pdf' },
-  { title: 'ReDI Recommendation Letter', file: 'recommendation-letter.pdf' },
   { title: 'ReDI Certificate of Volunteer Appreciation', file: 'volunteer-appreciation.pdf' },
   { title: 'A/B Testing Course and Certification', file: 'ab-testing-certification.pdf' },
   { title: 'Kameleoon Feature Experimentation Platform Essentials', file: 'kameleoon-feature-experimentation.pdf' },
   { title: 'Kameleoon Web Experimentation Platform Essentials', file: 'kameleoon-web-experimentation.pdf' },
-  { title: 'COLNEO Employment Reference', file: 'arbeitszeugnis.pdf' },
-  { title: 'LEAP Employment Reference', file: 'leap-arbeitszeugnis.pdf' },
-  { title: 'LEAP Recommendation Letter', file: 'referenzschreiben.pdf' },
   { title: 'Ironhack Full Stack Web Development', file: 'ironhack-certificate.pdf' },
 ]
 

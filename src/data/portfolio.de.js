@@ -154,13 +154,8 @@ export const projects = {
 }
 
 export const certifications = {
-  'budnbed-experience.pdf': 'BudnBed Arbeitsbescheinigung',
-  'recommendation-letter.pdf': 'ReDI Empfehlungsschreiben',
   'volunteer-appreciation.pdf': 'ReDI Urkunde für ehrenamtliches Engagement',
   'ab-testing-certification.pdf': 'A/B-Testing-Kurs und Zertifizierung',
-  'arbeitszeugnis.pdf': 'COLNEO Arbeitszeugnis',
-  'leap-arbeitszeugnis.pdf': 'LEAP Arbeitszeugnis',
-  'referenzschreiben.pdf': 'LEAP Referenzschreiben',
 }
 
 // Only skills whose German name differs need an entry.
