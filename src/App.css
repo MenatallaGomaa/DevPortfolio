@@ -882,10 +882,10 @@
   gap: 1.75rem;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 640px) {
   .skills-groups {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 2.5rem;
   }
 }
 

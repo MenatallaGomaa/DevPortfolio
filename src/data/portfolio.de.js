@@ -152,6 +152,7 @@ export const certifications = {
 // Group names, plus only the skills whose German name differs.
 export const skillGroups = {
   Frontend: 'Frontend',
+  Backend: 'Backend',
   'Testing & Tools': 'Testing & Tools',
   Practices: 'Arbeitsweisen',
 }
@@ -159,4 +160,5 @@ export const skillGroups = {
 export const skills = {
   Accessibility: 'Barrierefreiheit',
   'Code Review': 'Code Reviews',
+  'JWT Auth': 'JWT-Authentifizierung',
 }
