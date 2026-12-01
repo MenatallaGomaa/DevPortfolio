@@ -33,44 +33,39 @@ export const experience = {
   Mercanis: {
     period: 'Feb. 2026 – heute',
     description: [
-      'Entwicklung zentraler Produktfeatures mit SvelteKit, TypeScript und Tailwind.',
-      'Weiterentwicklung und Skalierung einer modularen Frontend-Architektur.',
-      'Zusammenarbeit über Code Reviews, Pair Programming und technische Diskussionen.',
-      'Vorantreiben von Verbesserungen bei Performance, Barrierefreiheit und Developer Experience.',
+      "Entwicklung zentraler Produktfeatures mit SvelteKit, TypeScript und Tailwind – vom Ticket bis in die Produktion.",
+      "Erweiterung und Refactoring einer modularen Frontend-Architektur, damit neue Features sauber integriert werden, während das Produkt wächst.",
+      "Steigerung der Codequalität durch Code Reviews, Pair Programming sowie Tests mit Jest und Playwright.",
+      "Umsetzung von Verbesserungen bei Performance, Barrierefreiheit und Developer Experience im gesamten Produkt."
     ],
   },
   BudnBed: {
     period: 'Nov. 2025 – Jan. 2026',
     description: [
-      'Übersetzung der Vision einer studentischen Ökonomie in klare, intuitive Benutzeroberflächen.',
-      'Entwicklung einer vertrauensbasierten UX für Unterkünfte und Treffen von Studierenden für Studierende.',
-      'Entwicklung und Iteration zentraler Produktfeatures vom ersten Konzept bis zur Produktion.',
-      'Enge Zusammenarbeit mit Product und Design in einem dynamischen Startup-Umfeld.',
-      'Fokus auf Usability, Performance und Einfachheit im gesamten Frontend.',
-      'Aufbau skalierbarer Grundlagen für Wachstum – mit einem menschlichen, barrierefreien Produkt.',
+      "Entwicklung zentraler Produktfeatures vom ersten Konzept bis in die Produktion für eine Plattform für Unterkünfte und Treffen von Studierenden für Studierende.",
+      "Gestaltung vertrauensbasierter UX-Flows, die Buchungen und Treffen mit anderen Studierenden sicher und einfach machen.",
+      "Enge Zusammenarbeit mit Product und Design, um die Vision des Startups in klare, intuitive Oberflächen umzusetzen.",
+      "Aufbau skalierbarer React-Grundlagen, damit das Frontend mit dem Produkt wachsen kann und dabei schnell und barrierefrei bleibt."
     ],
     tags: ['React', 'JavaScript', 'APIs', 'UX Design', 'Startup', 'Produktentwicklung', 'Design-Zusammenarbeit', 'Skalierbares Frontend'],
   },
   'LEAP Digital Marketing GmbH': {
     period: 'Apr. 2025 – Jul. 2025',
     description: [
-      'Entwicklung von Frontend-Features mit JavaScript, HTML und CSS für große E-Commerce-Websites.',
-      'Konzeption und Umsetzung von A/B- und multivariaten Tests mit der Experimentation-Plattform Kameleoon.',
-      'Analyse von Testergebnissen zur Identifikation von UX-Verbesserungen und messbarem Business-Impact.',
-      'Implementierung von Tracking- und Personalisierungslogik zur Verbesserung von User Journeys und Engagement.',
-      'Enge Zusammenarbeit mit UX-Designer:innen, Analyst:innen und CRO-Manager:innen in einem agilen Team.',
-      'Optimierung von Performance und Barrierefreiheit für schnelle, nutzerfreundliche Erlebnisse.',
-      'Debugging clientseitiger Probleme und Auslieferung von stabilem, sauberem und wartbarem Code.',
+      "Konzeption und Launch von A/B- und multivariaten Tests in Kameleoon auf großen E-Commerce-Websites; Ableitung konkreter UX-Verbesserungen aus den Ergebnissen.",
+      "Entwicklung von Frontend-Features mit JavaScript, HTML und CSS für reichweitenstarke Onlineshops.",
+      "Implementierung von Tracking- und Personalisierungslogik, die User Journeys und Engagement verbesserte.",
+      "Zusammenarbeit mit UX-Designer:innen, Analyst:innen und CRO-Manager:innen in einem agilen Team, um Tests mit messbarem Business-Impact zu priorisieren.",
+      "Verbesserung von Performance und Barrierefreiheit sowie Behebung clientseitiger Fehler für stabile Experimente in der Produktion."
     ],
   },
   'ReDI School of Digital Integration': {
     role: 'Dozentin für Full-Stack-Entwicklung',
     period: 'Sep. 2024 – Dez. 2024',
     description: [
-      'Unterricht in Full-Stack-Webentwicklung (HTML, CSS, JavaScript, React) für Frauen mit Fluchterfahrung.',
-      'Stärkung der Teilnehmerinnen durch technische Kompetenzen und Selbstvertrauen.',
-      'Mentoring und Inspiration auf Basis meines eigenen Wegs vom Vertrieb in die Full-Stack-Entwicklung.',
-      'Beitrag zur Schließung der digitalen Kompetenzlücke und zur Integration geflüchteter Frauen in die Tech-Branche.',
+      "Unterricht in Full-Stack-Webentwicklung (HTML, CSS, JavaScript, React) für Frauen mit Fluchterfahrung als Vorbereitung auf den Einstieg in die Tech-Branche.",
+      "Mentoring der Teilnehmerinnen bei ihrem eigenen Quereinstieg – auf Basis meines Wechsels vom Vertrieb in die Entwicklung.",
+      "Gestaltung einer unterstützenden, inklusiven Lernumgebung gemeinsam mit einem Team aus Ehrenamtlichen."
     ],
     tags: ['Lehre', 'React', 'JavaScript', 'HTML', 'CSS', 'Mentoring', 'Full-Stack', 'Curriculum-Entwicklung'],
   },
@@ -78,26 +73,24 @@ export const experience = {
     role: 'Softwareentwicklerin',
     period: 'Aug. 2024 – Okt. 2024',
     description: [
-      'Umsetzung von Figma-Designs in responsive, pixelgenaue Benutzeroberflächen.',
-      'Integration von REST-APIs für einen stabilen, effizienten Datenfluss.',
-      'Anwendung moderner JavaScript-Best-Practices für saubereren, wartbareren Code.',
+      "Umsetzung von Figma-Designs in responsive, pixelgenaue Benutzeroberflächen.",
+      "Integration von REST-APIs für einen stabilen, effizienten Datenfluss zwischen Frontend und Backend.",
+      "Anwendung moderner JavaScript-Best-Practices für eine sauberere, besser wartbare Codebasis."
     ],
   },
   Freelance: {
     role: 'Full-Stack-Entwicklerin',
     company: 'Freiberuflich',
     period: 'Jan. 2024 – Jul. 2024',
-    description: 'Freiberufliche Full-Stack-Entwicklungsprojekte über den gesamten Stack.',
+    description: "Umsetzung von Full-Stack-Webprojekten mit React, Node.js und REST-APIs – von den Anforderungen bis zum Deployment.",
   },
   SoftwareOne: {
     role: 'Sales Support Associate',
     period: 'Apr. 2023 – Sep. 2023',
     description: [
-      'Vertriebskoordination: Auftragsabwicklung, Angebotserstellung und Dokumentation gemeinsam mit dem Vertriebsteam.',
-      'Nutzung von Microsoft Dynamics NAV (ERP) und ServiceNow für Workflows und Ticketmanagement.',
-      'Zentrale Ansprechpartnerin für Kund:innen; Pflege von Kunden- und Vertriebsdaten als Entscheidungsgrundlage.',
-      'Administrative Unterstützung: Kalenderverwaltung, Meeting-Koordination und Vertriebsberichte.',
-      'Zusammenarbeit mit Marketing und Logistik, um Kundenanforderungen zu erfüllen.',
+      "Unterstützung des B2B-Vertriebs durch Auftragsabwicklung, Angebotserstellung und Dokumentation für das Vertriebsteam.",
+      "Steuerung von Workflows und Tickets in Microsoft Dynamics NAV (ERP) und ServiceNow.",
+      "Zentrale Ansprechpartnerin für Kund:innen und Pflege der Vertriebsdaten als Entscheidungsgrundlage."
     ],
     tags: ['Vertriebskoordination', 'ServiceNow', 'Microsoft Azure', 'CRM', 'B2B', 'Pre-Sales-Support', 'Cloud Computing', 'SLA'],
   },
@@ -105,11 +98,9 @@ export const experience = {
     role: 'Verkäuferin',
     period: 'Aug. 2019 – Mär. 2023',
     description: [
-      'Kundenbetreuung: Produktberatung, Beantwortung von Anfragen und ein positives Einkaufserlebnis.',
-      'Erreichen und Übertreffen von Verkaufszielen durch effektive Verkaufstechniken und Upselling.',
-      'Visual Merchandising und Produktpräsentationen passend zu Aktionen.',
-      'Warenwirtschaft: Bestandskontrollen, Nachfüllen und korrekte Lagerbestände.',
-      'Schnelle Bearbeitung von Kundenanliegen; Zusammenarbeit mit Team und Leitung im Filialbetrieb.',
+      "Kontinuierliches Erreichen und Übertreffen der Verkaufsziele durch beratungsorientierten Verkauf und Upselling.",
+      "Positives Einkaufserlebnis durch kompetente Kundenberatung und schnelle Lösung von Anliegen.",
+      "Unterstützung des Filialbetriebs durch Visual Merchandising und Warenwirtschaft."
     ],
     tags: ['Kundenservice', 'Verkauf & Verhandlung', 'Teamführung', 'Problemlösung', 'Bestandskontrolle', 'Visual Merchandising'],
   },

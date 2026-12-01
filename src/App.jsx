@@ -342,11 +342,6 @@ function App() {
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="connect-link" aria-label="LinkedIn">in</a>
               <a href={profile.github} target="_blank" rel="noopener noreferrer" className="connect-link" aria-label="GitHub">gh</a>
             </div>
-            {profile.phone && (
-              <p className="contact-line">
-                <a href={`tel:${profile.phone.replace(/\s/g, '')}`}>{profile.phone}</a>
-              </p>
-            )}
             <p className="contact-email">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
             </p>
