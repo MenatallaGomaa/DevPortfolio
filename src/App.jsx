@@ -124,16 +124,22 @@ function App() {
           <span className="code-icon" aria-hidden="true">&lt;/&gt;</span>
           <button
             type="button"
-            className="lang-toggle"
+            className="lang-toggle has-tooltip"
+            data-tooltip={t.switchLanguage}
             onClick={() => setLang(l => l === 'en' ? 'de' : 'en')}
             aria-label={t.switchLanguage}
-            title={t.switchLanguage}
           >
             <span className={lang === 'en' ? 'active' : ''}>EN</span>
             <span className="lang-sep" aria-hidden="true">/</span>
             <span className={lang === 'de' ? 'active' : ''}>DE</span>
           </button>
-          <button type="button" className="theme-toggle" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} aria-label={t.toggleTheme} title={t.toggleThemeTitle}>
+          <button
+            type="button"
+            className="theme-toggle has-tooltip"
+            onClick={() => setTheme(current => current === 'dark' ? 'light' : 'dark')}
+            aria-label={theme === 'dark' ? t.themeToLight : t.themeToDark}
+            data-tooltip={theme === 'dark' ? t.themeToLight : t.themeToDark}
+          >
             <span className="theme-toggle-track">
               <span className="theme-toggle-thumb" />
             </span>
