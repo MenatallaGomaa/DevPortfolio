@@ -1,17 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { profile, about, education, projects, skills, certifications } from './data/portfolio'
+import { content, ui, getInitialLanguage } from './i18n'
 import './App.css'
-
-const experience = [
-  { role: 'Frontend Engineer', company: 'Mercanis', period: 'Feb 2026 – Present', logo: '/companies/mercanis.png', description: ['Building core product features with SvelteKit, TypeScript, and Tailwind.', 'Improving and scaling a modular frontend architecture.', 'Collaborating through code reviews, pairing, and technical discussions.', 'Driving improvements in performance, accessibility, and developer experience.'], tags: ['Svelte', 'TypeScript', 'Tailwind CSS', 'Vite', 'Jest', 'Playwright', 'Figma', 'Jira', 'GitLab', 'CI/CD', 'Sprint Planning'] },
-  { role: 'Frontend Developer', company: 'BudnBed', period: 'Nov 2025 – Jan 2026', logo: '/companies/budnbed.png', description: ['Translating the vision of a student-owned economy into clear, intuitive user interfaces.', 'Building trust-first UX for student-to-student stays and hangouts.', 'Developing and iterating on core product features from early concepts to production.', 'Collaborating closely with product and design in a fast-moving startup environment.', 'Focusing on usability, performance, and simplicity across the frontend.', 'Laying scalable foundations for growth while keeping the product human and accessible.'], tags: ['React', 'JavaScript', 'APIs', 'UX Design', 'Startup', 'Product Development', 'Design Collaboration', 'Scalable Frontend'] },
-  { role: 'Junior Frontend Developer', company: 'LEAP Digital Marketing GmbH', period: 'Apr 2025 – Jul 2025', logo: '/companies/leap.png', description: ['Developed frontend features using JavaScript, HTML, and CSS for large-scale e-commerce websites.', 'Built and executed A/B & multivariate tests using the Kameleoon experimentation platform.', 'Analyzed test results to identify UX improvements and measurable business impact.', 'Implemented tracking & personalization logic, improving user journeys and engagement.', 'Collaborated closely with UX designers, analysts, and CRO managers in an agile team.', 'Optimized performance and accessibility, ensuring fast and user-friendly experiences.', 'Debugged client-side issues and delivered stable, clean and maintainable code.'], tags: ['JavaScript', 'HTML', 'CSS', 'Kameleoon', 'E-Commerce', 'A/B Testing', 'Jira', 'Confluence'] },
-  { role: 'Full-Stack Development Instructor', company: 'ReDI School of Digital Integration', period: 'Sep 2024 – Dec 2024', logo: '/companies/redi.png', description: ['Taught Full-Stack Web Development (HTML, CSS, JavaScript, React) to women with forced migration backgrounds.', 'Empowered students by fostering technical skills and confidence.', 'Leveraged my journey from Sales to Full-Stack Development to mentor and inspire.', 'Contributed to bridging the digital skills gap and supporting refugee women\'s integration into tech.'], tags: ['Teaching', 'React', 'JavaScript', 'HTML', 'CSS', 'Mentoring', 'Full-Stack', 'Curriculum Design'] },
-  { role: 'Software Developer', company: 'COLNEO GmbH', period: 'Aug 2024 – Oct 2024', logo: '/companies/colneo.png', description: ['Translated Figma designs into responsive, pixel-perfect interfaces.', 'Integrated REST APIs and ensured stable, efficient data flow.', 'Applied modern JavaScript best practices for cleaner, more maintainable code.'], tags: ['JavaScript', 'Figma', 'Vue'] },
-  { role: 'Full Stack Developer', company: 'Freelance', period: 'Jan 2024 – Jul 2024', logo: '/companies/freelance.png', description: 'Freelance full-stack development projects across the stack.', tags: ['Full-Stack', 'JavaScript', 'React', 'Node.js', 'APIs', 'Git', 'Responsive Web'] },
-  { role: 'Sales Support Associate', company: 'SoftwareOne', period: 'Apr 2023 – Sep 2023', logo: '/companies/softwareone.png', description: ['Sales coordination: order processing, quote generation, and documentation with the sales team.', 'Used Microsoft Dynamics NAV (ERP) and ServiceNow for workflows and ticket management.', 'Primary point of contact for customers; maintained customer and sales data for decision-making.', 'Administrative support: calendar management, meeting coordination, sales reports.', 'Collaborated with marketing and logistics to meet customer needs.'], tags: ['Sales Coordination', 'ServiceNow', 'Microsoft Azure', 'CRM', 'B2B', 'Pre-Sales Support', 'Cloud Computing', 'SLA'] },
-  { role: 'Sales Representative', company: 'Pathus Beteiligungsgesellschaft GmbH', period: 'Aug 2019 – Mar 2023', logo: '/companies/pathus.png', description: ['Customer engagement: product information, queries, and positive in-store experience.', 'Met and exceeded sales targets through effective sales techniques and upselling.', 'Visual merchandising and product displays aligned with promotions.', 'Inventory management: stock checks, restocking, and accurate levels.', 'Handled customer concerns promptly; collaborated with team and management on store operations.'], tags: ['Customer Service', 'Sales & Negotiation', 'Team Management', 'Problem Solving', 'Inventory Control', 'Visual Merchandising'] },
-]
 
 function useInView(options = {}) {
   const [inView, setInView] = useState(false)
@@ -29,6 +18,7 @@ function useInView(options = {}) {
 
 function App() {
   const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'dark')
+  const [lang, setLang] = useState(getInitialLanguage)
   const [navOpen, setNavOpen] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const projectCardRefs = useRef([])
@@ -44,6 +34,15 @@ function App() {
     document.documentElement.setAttribute('data-theme', theme)
     localStorage.setItem('portfolio-theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    localStorage.setItem('portfolio-lang', lang)
+    document.querySelector('meta[name="description"]')?.setAttribute('content', ui[lang].metaDescription)
+  }, [lang])
+
+  const t = ui[lang]
+  const { profile, about, experience, education, projects, skills, certifications } = content[lang]
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 400)
@@ -106,24 +105,35 @@ function App() {
       <header className="site-header">
         <div className="header-left">
           <a href="#" className="site-name" onClick={(e) => { e.preventDefault(); scrollTo('about'); }}>{profile.name.toUpperCase()}</a>
-          <button type="button" className="nav-toggle" onClick={() => setNavOpen(!navOpen)} aria-expanded={navOpen} aria-label="Toggle menu">
+          <button type="button" className="nav-toggle" onClick={() => setNavOpen(!navOpen)} aria-expanded={navOpen} aria-label={t.toggleMenu}>
             <span className="nav-toggle-bar" />
             <span className="nav-toggle-bar" />
             <span className="nav-toggle-bar" />
           </button>
         </div>
         <nav className={`site-nav ${navOpen ? 'open' : ''}`}>
-          <a href="#about" onClick={handleNavClick}>About me</a>
-          <a href="#experience" onClick={handleNavClick}>Experience</a>
-          <a href="#education" onClick={handleNavClick}>Education</a>
-          <a href="#projects" onClick={handleNavClick}>Projects</a>
-          <a href="#certifications" onClick={handleNavClick}>Certifications</a>
-          <a href="#skills" onClick={handleNavClick}>Skills</a>
-          <a href="#contact" onClick={handleNavClick}>Contact</a>
+          <a href="#about" onClick={handleNavClick}>{t.nav.about}</a>
+          <a href="#experience" onClick={handleNavClick}>{t.nav.experience}</a>
+          <a href="#education" onClick={handleNavClick}>{t.nav.education}</a>
+          <a href="#projects" onClick={handleNavClick}>{t.nav.projects}</a>
+          <a href="#certifications" onClick={handleNavClick}>{t.nav.certifications}</a>
+          <a href="#skills" onClick={handleNavClick}>{t.nav.skills}</a>
+          <a href="#contact" onClick={handleNavClick}>{t.nav.contact}</a>
         </nav>
         <div className="header-right">
           <span className="code-icon" aria-hidden="true">&lt;/&gt;</span>
-          <button type="button" className="theme-toggle" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} aria-label="Toggle dark or light mode" title="Switch between dark and light mode">
+          <button
+            type="button"
+            className="lang-toggle"
+            onClick={() => setLang(l => l === 'en' ? 'de' : 'en')}
+            aria-label={t.switchLanguage}
+            title={t.switchLanguage}
+          >
+            <span className={lang === 'en' ? 'active' : ''}>EN</span>
+            <span className="lang-sep" aria-hidden="true">/</span>
+            <span className={lang === 'de' ? 'active' : ''}>DE</span>
+          </button>
+          <button type="button" className="theme-toggle" onClick={() => setTheme(t => t === 'dark' ? 'light' : 'dark')} aria-label={t.toggleTheme} title={t.toggleThemeTitle}>
             <span className="theme-toggle-track">
               <span className="theme-toggle-thumb" />
             </span>
@@ -147,12 +157,12 @@ function App() {
             <p className="terminal-output">{profile.tagline}</p>
             <p className="terminal-status">
               <span className="status-dot" />
-              Available for work
+              {t.available}
             </p>
           </div>
           <div className="hero-ctas">
-            <a href={profile.cvUrl} className="btn btn-primary" download>Download CV</a>
-            <a href={`mailto:${profile.email}?subject=Portfolio%20contact`} className="btn btn-secondary">Email me</a>
+            <a href={profile.cvUrl} className="btn btn-primary" download>{t.downloadCv}</a>
+            <a href={`mailto:${profile.email}?subject=${encodeURIComponent(t.emailSubject)}`} className="btn btn-secondary">{t.emailMe}</a>
           </div>
           </div>
         </div>
@@ -160,7 +170,7 @@ function App() {
 
       {/* About */}
       <section id="about" ref={aboutRef} className={`section section-reveal ${aboutInView ? 'in-view' : ''}`}>
-        <h2 className="section-title">About me</h2>
+        <h2 className="section-title">{about.headline}</h2>
         <div className="about-block">
           {about.lead && <p className="about-lead">{about.lead}</p>}
           {about.paragraphs.map((p, i) => (
@@ -184,7 +194,7 @@ function App() {
 
       {/* Featured Projects */}
       <section id="projects" ref={projectsRef} className={`section section-reveal ${projectsInView ? 'in-view' : ''}`}>
-        <h2 className="section-title">Featured Projects</h2>
+        <h2 className="section-title">{t.featuredProjects}</h2>
         <div className="projects-grid">
           {projects.map((proj, i) => (
             <article
@@ -193,7 +203,7 @@ function App() {
               className="project-card"
               tabIndex={0}
               role="button"
-              aria-label={`${proj.title}. Press Enter to open demo.`}
+              aria-label={t.projectAria(proj.title)}
               onKeyDown={(e) => handleProjectKeyDown(e, i)}
             >
               <div className="project-card-image">
@@ -214,8 +224,8 @@ function App() {
                   {proj.tags?.map((tag, j) => <span key={j}>{tag}</span>)}
                 </div>
                 <div className="project-card-links">
-                  <a href={proj.link} target="_blank" rel="noopener noreferrer">Code</a>
-                  {proj.liveUrl && <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer">Live</a>}
+                  <a href={proj.link} target="_blank" rel="noopener noreferrer">{t.code}</a>
+                  {proj.liveUrl && <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer">{t.live}</a>}
                 </div>
               </div>
             </article>
@@ -225,7 +235,7 @@ function App() {
 
       {/* Experience */}
       <section id="experience" ref={expRef} className={`section section-reveal ${expInView ? 'in-view' : ''}`}>
-        <h2 className="section-title">Experience</h2>
+        <h2 className="section-title">{t.nav.experience}</h2>
         <ul className="experience-list">
           {experience.map((job, i) => (
             <li key={i} className="experience-item">
@@ -258,7 +268,7 @@ function App() {
 
       {/* Education */}
       <section id="education" ref={educationRef} className={`section section-reveal ${educationInView ? 'in-view' : ''}`}>
-        <h2 className="section-title">Education</h2>
+        <h2 className="section-title">{t.nav.education}</h2>
         <ul className="education-list">
           {education.map((entry, i) => (
             <li key={i} className="education-item">
@@ -289,7 +299,7 @@ function App() {
 
       {/* Certifications */}
       <section id="certifications" ref={certificationsRef} className={`section section-reveal ${certificationsInView ? 'in-view' : ''}`}>
-        <h2 className="section-title">Certifications</h2>
+        <h2 className="section-title">{t.nav.certifications}</h2>
         <ul className="certifications-list">
           {certifications.map((cert, i) => (
             <li key={i} className="certification-item">
@@ -304,7 +314,7 @@ function App() {
 
       {/* Skills */}
       <section id="skills" ref={skillsRef} className={`section section-reveal ${skillsInView ? 'in-view' : ''}`}>
-        <h2 className="section-title">Skills</h2>
+        <h2 className="section-title">{t.nav.skills}</h2>
         <div className="skills-rows">
           {[0, 1].map((rowIndex) => {
             const perRow = Math.ceil(skills.length / 2);
@@ -327,7 +337,7 @@ function App() {
       <section className="section section-meta">
         <div className="meta-grid">
           <div id="contact" ref={contactRef} className="connect-section">
-            <h2 className="section-title">Connect</h2>
+            <h2 className="section-title">{t.connect}</h2>
             <div className="connect-links">
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="connect-link" aria-label="LinkedIn">in</a>
               <a href={profile.github} target="_blank" rel="noopener noreferrer" className="connect-link" aria-label="GitHub">gh</a>
@@ -346,7 +356,7 @@ function App() {
               type="button"
               className="scroll-to-top"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              aria-label="Scroll to top"
+              aria-label={t.scrollTop}
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M18 15l-6-6-6 6" />
@@ -359,7 +369,7 @@ function App() {
       {/* Footer bar */}
       <footer className="footer-bar">
         <span className="footer-icon" aria-hidden="true">◇</span>
-        <p>Designed and built with care. Get in touch above.</p>
+        <p>{t.footer}</p>
         <span className="footer-icon" aria-hidden="true">◇</span>
       </footer>
     </div>
