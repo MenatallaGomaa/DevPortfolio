@@ -17,11 +17,10 @@ function useInView(options = {}) {
 }
 
 function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || 'dark')
+  const [theme, setTheme] = useState(() => localStorage.getItem('portfolio-theme') || (window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark'))
   const [lang, setLang] = useState(getInitialLanguage)
   const [navOpen, setNavOpen] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
-  const projectCardRefs = useRef([])
   const [aboutRef, aboutInView] = useInView()
   const [expRef, expInView] = useInView()
   const [educationRef, educationInView] = useInView()
@@ -58,7 +57,11 @@ function App() {
       return
     }
     setNavOpen(false)
-    const duration = 5000 // ms – very slow, relaxed scroll
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      el.scrollIntoView()
+      return
+    }
+    const duration = 800 // ms
     const start = window.scrollY
     const end = el.getBoundingClientRect().top + start
     const startTime = performance.now()
@@ -80,23 +83,6 @@ function App() {
     }
   }
 
-  const handleProjectKeyDown = (e, index) => {
-    if (e.key === 'ArrowRight') {
-      e.preventDefault()
-      const next = projectCardRefs.current[index + 1]
-      if (next) next.focus()
-    } else if (e.key === 'ArrowLeft') {
-      e.preventDefault()
-      const prev = projectCardRefs.current[index - 1]
-      if (prev) prev.focus()
-    } else if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault()
-      const proj = projects[index]
-      const url = proj.liveUrl || proj.link
-      if (url) window.open(url, '_blank', 'noopener,noreferrer')
-    }
-  }
-
   const nameSlug = profile.name.toLowerCase().replace(/\s+/g, '-')
 
   return (
@@ -104,7 +90,7 @@ function App() {
       {/* Header */}
       <header className="site-header">
         <div className="header-left">
-          <a href="#" className="site-name" onClick={(e) => { e.preventDefault(); scrollTo('about'); }}>{profile.name.toUpperCase()}</a>
+          <a href="#top" className="site-name" onClick={(e) => { e.preventDefault(); setNavOpen(false); window.scrollTo({ top: 0, behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }}>{profile.name.toUpperCase()}</a>
           <button type="button" className="nav-toggle" onClick={() => setNavOpen(!navOpen)} aria-expanded={navOpen} aria-label={t.toggleMenu}>
             <span className="nav-toggle-bar" />
             <span className="nav-toggle-bar" />
@@ -113,9 +99,9 @@ function App() {
         </div>
         <nav className={`site-nav ${navOpen ? 'open' : ''}`}>
           <a href="#about" onClick={handleNavClick}>{t.nav.about}</a>
+          <a href="#projects" onClick={handleNavClick}>{t.nav.projects}</a>
           <a href="#experience" onClick={handleNavClick}>{t.nav.experience}</a>
           <a href="#education" onClick={handleNavClick}>{t.nav.education}</a>
-          <a href="#projects" onClick={handleNavClick}>{t.nav.projects}</a>
           <a href="#certifications" onClick={handleNavClick}>{t.nav.certifications}</a>
           <a href="#skills" onClick={handleNavClick}>{t.nav.skills}</a>
           <a href="#contact" onClick={handleNavClick}>{t.nav.contact}</a>
@@ -152,11 +138,15 @@ function App() {
         <div className="hero-terminal-inner">
           {profile.image && (
             <div className="hero-photo-wrap">
-              <img src={profile.image} alt="" className="hero-photo" />
+              <img src={profile.image} alt={profile.name} className="hero-photo" width="200" height="200" />
             </div>
           )}
           <div className="hero-terminal-content">
           <div className="terminal-block">
+            <h1 className="hero-name">{profile.name}</h1>
+            <p className="hero-role">
+              {profile.title} <span className="hero-stack">· {profile.stack}</span>
+            </p>
             <p className="terminal-command">
               <span className="terminal-prompt">&gt;</span> npx create-{nameSlug}-portfolio
             </p>
@@ -167,7 +157,7 @@ function App() {
             </p>
           </div>
           <div className="hero-ctas">
-            <a href={profile.cvUrl} className="btn btn-primary" download>{t.downloadCv}</a>
+            <a href={profile.cvUrl} className="btn btn-primary" download="Menatalla-Gomaa-CV.pdf">{t.downloadCv}</a>
             <a href={`mailto:${profile.email}?subject=${encodeURIComponent(t.emailSubject)}`} className="btn btn-secondary">{t.emailMe}</a>
           </div>
           </div>
@@ -203,21 +193,14 @@ function App() {
         <h2 className="section-title">{t.featuredProjects}</h2>
         <div className="projects-grid">
           {projects.map((proj, i) => (
-            <article
-              key={i}
-              ref={(el) => { projectCardRefs.current[i] = el }}
-              className="project-card"
-              tabIndex={0}
-              role="button"
-              aria-label={t.projectAria(proj.title)}
-              onKeyDown={(e) => handleProjectKeyDown(e, i)}
-            >
+            <article key={proj.title} className="project-card">
               <div className="project-card-image">
                 <div className="project-card-placeholder" />
                 {proj.image && (
                   <img
                     src={proj.image}
                     alt=""
+                    loading="lazy"
                     className="project-card-img"
                     onError={(e) => { e.target.style.display = 'none'; }}
                   />
@@ -230,8 +213,8 @@ function App() {
                   {proj.tags?.map((tag, j) => <span key={j}>{tag}</span>)}
                 </div>
                 <div className="project-card-links">
-                  <a href={proj.link} target="_blank" rel="noopener noreferrer">{t.code}</a>
-                  {proj.liveUrl && <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer">{t.live}</a>}
+                  <a href={proj.link} target="_blank" rel="noopener noreferrer" aria-label={t.codeFor(proj.title)}>{t.code}</a>
+                  {proj.liveUrl && <a href={proj.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={t.liveFor(proj.title)}>{t.live}</a>}
                 </div>
               </div>
             </article>
@@ -321,21 +304,17 @@ function App() {
       {/* Skills */}
       <section id="skills" ref={skillsRef} className={`section section-reveal ${skillsInView ? 'in-view' : ''}`}>
         <h2 className="section-title">{t.nav.skills}</h2>
-        <div className="skills-rows">
-          {[0, 1].map((rowIndex) => {
-            const perRow = Math.ceil(skills.length / 2);
-            const rowSkills = skills.slice(rowIndex * perRow, (rowIndex + 1) * perRow);
-            const direction = rowIndex % 2 === 0 ? 'left' : 'right';
-            return (
-              <div key={rowIndex} className="skills-row" aria-hidden="true">
-                <div className={`skills-row-track skills-row-track--${direction}`}>
-                  {[...rowSkills, ...rowSkills].map((skill, i) => (
-                    <span key={i} className="skill-pill">{skill}</span>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
+        <div className="skills-groups">
+          {skills.map(({ group, items }) => (
+            <div key={group} className="skills-group">
+              <h3 className="skills-group-title">{group}</h3>
+              <ul className="skills-list">
+                {items.map((skill) => (
+                  <li key={skill} className="skill-pill">{skill}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -345,8 +324,12 @@ function App() {
           <div id="contact" ref={contactRef} className="connect-section">
             <h2 className="section-title">{t.connect}</h2>
             <div className="connect-links">
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="connect-link" aria-label="LinkedIn">in</a>
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="connect-link" aria-label="GitHub">gh</a>
+              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="connect-link" aria-label="LinkedIn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.638 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+              </a>
+              <a href={profile.github} target="_blank" rel="noopener noreferrer" className="connect-link" aria-label="GitHub">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" /></svg>
+              </a>
             </div>
             <p className="contact-email">
               <a href={`mailto:${profile.email}`}>{profile.email}</a>

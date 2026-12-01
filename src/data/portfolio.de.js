@@ -137,10 +137,10 @@ export const projects = {
   },
   'Homyz Real Estate': {
     title: 'Homyz Immobilien',
-    description: 'Immobilien-Website mit intuitiver Suche zum Filtern nach Lage, Preis und Ausstattung. Detaillierte Exposés mit umfassenden Informationen und Bildern, wodurch die Nutzerinteraktion um 30 % stieg.',
+    description: 'Immobilien-Website mit intuitiver Suche zum Filtern nach Lage, Preis und Ausstattung. Detaillierte Exposés mit umfassenden Informationen und Bildern.',
   },
   EvoGym: {
-    description: 'Fitness-Webanwendung mit komponentenbasierter Architektur. TypeScript für statische Typisierung und Zuverlässigkeit, responsive UI mit Tailwind CSS, wodurch die mobile Nutzung um 25 % stieg.',
+    description: 'Fitness-Webanwendung mit komponentenbasierter Architektur. TypeScript für statische Typisierung und Zuverlässigkeit, responsive UI mit Tailwind CSS.',
   },
 }
 
@@ -149,7 +149,14 @@ export const certifications = {
   'ab-testing-certification.pdf': 'A/B-Testing-Kurs und Zertifizierung',
 }
 
-// Only skills whose German name differs need an entry.
+// Group names, plus only the skills whose German name differs.
+export const skillGroups = {
+  Frontend: 'Frontend',
+  'Testing & Tools': 'Testing & Tools',
+  Practices: 'Arbeitsweisen',
+}
+
 export const skills = {
   Accessibility: 'Barrierefreiheit',
+  'Code Review': 'Code Reviews',
 }

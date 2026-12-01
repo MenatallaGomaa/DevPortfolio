@@ -7,8 +7,10 @@ export const profile = {
   email: 'minafathi98@gmail.com',
   linkedin: 'https://www.linkedin.com/in/menatalla-gomaa-0703mg/',
   github: 'https://github.com/MenatallaGomaa',
+  title: 'Frontend Engineer',
+  stack: 'SvelteKit · TypeScript · React',
   image: '/Linkedin Pic.jpeg',
-  cvUrl: '/Menatalla Gomaa.pdf',
+  cvUrl: '/menatalla-gomaa-cv.pdf',
 }
 
 export const about = {
@@ -81,7 +83,7 @@ export const projects = [
     description: 'Fully responsive website for Bella Biladi Pizzeria with UI/UX from Figma, Node.js/Express backend for reservation inquiries, Google Maps API integration, and mobile optimization.',
     link: 'https://github.com/MenatallaGomaa/Bella',
     liveUrl: 'https://bellabiladipizzeria.com/',
-    image: '/projects/bella-biladi-pizzeria.png',
+    image: '/projects/bella-biladi-pizzeria.webp',
     tags: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express', 'Figma', 'Google Maps API'],
   },
   {
@@ -89,12 +91,12 @@ export const projects = [
     description: 'Car rental web application with an intuitive UI and seamless booking experience. Implemented JWT authentication for secure user accounts.',
     link: 'https://github.com/MenatallaGomaa/DriveEase',
     liveUrl: 'https://main--driveease.netlify.app/',
-    image: '/projects/driveease.png',
+    image: '/projects/driveease.webp',
     tags: ['React.js', 'Tailwind CSS', 'JWT'],
   },
   {
     title: 'Homyz Real Estate',
-    description: 'Real estate site with an intuitive search to filter by location, price, and features. Detailed property listings with comprehensive info and images, increasing user interaction by 30%.',
+    description: 'Real estate site with an intuitive search to filter by location, price, and features. Detailed property listings with comprehensive info and images.',
     link: 'https://github.com/MenatallaGomaa/RealEstateWebsite',
     liveUrl: 'https://main--homyzrealestatewebsie.netlify.app/',
     image: '/projects/homyz.png',
@@ -102,10 +104,10 @@ export const projects = [
   },
   {
     title: 'EvoGym',
-    description: 'Fitness web application with a component-based architecture. TypeScript for static typing and reliability, responsive UI with Tailwind CSS, increasing mobile usage by 25%.',
+    description: 'Fitness web application with a component-based architecture. TypeScript for static typing and reliability, responsive UI with Tailwind CSS.',
     link: 'https://github.com/MenatallaGomaa/EvoGym',
     liveUrl: 'https://evogymproject.netlify.app/',
-    image: '/projects/evogym.png',
+    image: '/projects/evogym.webp',
     tags: ['TypeScript', 'React.js', 'Tailwind CSS'],
   },
 ]
@@ -119,24 +121,7 @@ export const certifications = [
 ]
 
 export const skills = [
-  'JavaScript',
-  'TypeScript',
-  'React',
-  'SvelteKit',
-  'Vue.js',
-  'HTML5',
-  'CSS3',
-  'Tailwind CSS',
-  'Git',
-  'REST APIs',
-  'Figma',
-  'A/B Testing',
-  'Agile',
-  'Node.js',
-  'Responsive Design',
-  'Accessibility',
-  'Performance',
-  'UX Design',
-  'Code Review',
-  'Jira',
+  { group: 'Frontend', items: ['JavaScript', 'TypeScript', 'React', 'SvelteKit', 'Vue.js', 'HTML5', 'CSS3', 'Tailwind CSS'] },
+  { group: 'Testing & Tools', items: ['Jest', 'Playwright', 'Node.js', 'REST APIs', 'Git', 'Figma', 'Jira'] },
+  { group: 'Practices', items: ['Accessibility', 'Performance', 'Responsive Design', 'UX Design', 'A/B Testing', 'Code Review', 'Agile'] },
 ]

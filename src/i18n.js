@@ -23,13 +23,14 @@ export const ui = {
     emailMe: 'Email me',
     emailSubject: 'Portfolio contact',
     featuredProjects: 'Featured Projects',
-    projectAria: (title) => `${title}. Press Enter to open demo.`,
     code: 'Code',
     live: 'Live',
     connect: 'Connect',
     scrollTop: 'Scroll to top',
     footer: 'Designed and built with care. Get in touch above.',
-    metaDescription: 'Menatalla Gomaa - Developer Portfolio',
+    metaDescription: 'Menatalla Gomaa – Frontend Engineer in Germany building fast, accessible web apps with SvelteKit, TypeScript and React.',
+    codeFor: (title) => `Source code for ${title}`,
+    liveFor: (title) => `Live demo of ${title}`,
   },
   de: {
     nav: {
@@ -50,13 +51,14 @@ export const ui = {
     emailMe: 'E-Mail schreiben',
     emailSubject: 'Kontakt über Portfolio',
     featuredProjects: 'Ausgewählte Projekte',
-    projectAria: (title) => `${title}. Enter drücken, um die Demo zu öffnen.`,
     code: 'Code',
     live: 'Live',
     connect: 'Kontakt',
     scrollTop: 'Nach oben scrollen',
     footer: 'Mit Sorgfalt gestaltet und entwickelt. Kontaktiere mich gern oben.',
-    metaDescription: 'Menatalla Gomaa - Entwickler-Portfolio',
+    metaDescription: 'Menatalla Gomaa – Frontend Engineer in Deutschland. Schnelle, barrierefreie Webanwendungen mit SvelteKit, TypeScript und React.',
+    codeFor: (title) => `Quellcode von ${title}`,
+    liveFor: (title) => `Live-Demo von ${title}`,
   },
 }
 
@@ -75,7 +77,10 @@ const german = {
   education: merge(en.education, de.education, 'institution'),
   projects: merge(en.projects, de.projects, 'title'),
   certifications: en.certifications.map((c) => ({ ...c, title: de.certifications[c.file] ?? c.title })),
-  skills: en.skills.map((s) => de.skills[s] ?? s),
+  skills: en.skills.map(({ group, items }) => ({
+    group: de.skillGroups[group] ?? group,
+    items: items.map((s) => de.skills[s] ?? s),
+  })),
 }
 
 export const content = { en, de: german }
